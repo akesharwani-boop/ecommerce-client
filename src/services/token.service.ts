@@ -1,18 +1,28 @@
-const ACCESS_TOKEN_KEY= 'accesstoken'
-const REFRESH_TOKEN_KEY= 'accesstoken'
+// src/services/token.service.ts
 
-export const getToken =()=> localStorage.getItem(ACCESS_TOKEN_KEY)
-export const getRefreshToken =()=> localStorage.getItem(REFRESH_TOKEN_KEY)
+const ACCESS_TOKEN_KEY = 'access_token';
+const REFRESH_TOKEN_KEY = 'refresh_token';
 
-export const setToken =(token :string)=>{
-    localStorage.setItem(ACCESS_TOKEN_KEY,token)
-}
+export const tokenService = {
+  getAccessToken: (): string | null => {
+    return localStorage.getItem(ACCESS_TOKEN_KEY);
+  },
 
-export const setRefreshToken =(token :string)=>{
-    localStorage.setItem(REFRESH_TOKEN_KEY,token)
-}
+  getRefreshToken: (): string | null => {
+    return localStorage.getItem(REFRESH_TOKEN_KEY);
+  },
 
-export const clearTokens =()=>{
-    localStorage.removeItem(ACCESS_TOKEN_KEY)
-    localStorage.removeItem(REFRESH_TOKEN_KEY)
-}
+  setTokens: (accessToken: string, refreshToken: string) => {
+    localStorage.setItem(ACCESS_TOKEN_KEY, accessToken);
+    localStorage.setItem(REFRESH_TOKEN_KEY, refreshToken);
+  },
+
+  setAccessToken: (token: string) => {
+    localStorage.setItem(ACCESS_TOKEN_KEY, token);
+  },
+
+  clearTokens: () => {
+    localStorage.removeItem(ACCESS_TOKEN_KEY);
+    localStorage.removeItem(REFRESH_TOKEN_KEY);
+  },
+};
