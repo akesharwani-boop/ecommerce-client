@@ -10,17 +10,24 @@ export const SignupForm = () => {
   const [email, setEmail] = useState('');
   const [password, setPassword] = useState('');
 
-  const handleSubmit = async (e: React.FormEvent) => {
+  const handleSubmit = async (e: React.FormEvent<HTMLFormElement>) => {
     e.preventDefault();
 
     if (!name || !email || !password) return;
 
     try {
-      await mutateAsync({ name, email, password });
-      navigate('/', { replace: true });
-    } catch (err) {
-  console.error(err);
-}
+      await mutateAsync({
+        name,
+        email,
+        password,
+        avatar: 'https://api.lorem.space/image/face?w=640&h=480',
+      });
+
+      // after successful signup → login page
+      navigate('/login', { replace: true });
+    } catch {
+      // error handled by react-query state
+    }
   };
 
   return (

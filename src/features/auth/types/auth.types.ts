@@ -7,6 +7,7 @@ export interface SignupRequest {
   name: string;
   email: string;
   password: string;
+   avatar: string;
 }
 
 export interface AuthResponse {
